@@ -48,7 +48,7 @@
     ["looker.webp","Looker Studio"],["powerbi.webp","Power BI"],
     ["google_bigquery-icon.webp","BigQuery"],["mixpanel.jpg","Mixpanel"]
   ];
-  const base = "https://renandevdata.github.io/renanedevdata/img/icones/";
+  const base = "./img/icones/";
   const marquee = document.getElementById('marquee');
   const set = logos.map(([f,a])=>`<img src="${base}${f}" alt="${a}">`).join('');
   marquee.innerHTML = set + set; // duplicate for seamless loop
