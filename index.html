@@ -5,384 +5,436 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Renan Salmazio — Web & Digital Analytics Developer</title>
 <meta name="description" content="Corrijo tracking quebrado em GA4, GTM, Meta Pixel e Ads que faz você perder dinheiro em anúncios. Implementação avançada de tracking com JavaScript, GTM Server-Side e dados confiáveis para decisão.">
-<meta name="theme-color" content="#0A0D12">
 <meta property="og:title" content="Renan Salmazio — Web & Digital Analytics Developer">
 <meta property="og:description" content="Eu corrijo tracking quebrado que faz você perder dinheiro em anúncios. GA4, GTM e JavaScript para dados confiáveis.">
-<meta property="og:image" content="https://renandevdata.github.io/renanedevdata/img/perfil2.webp">
+<meta property="og:image" content="https://renandevdata.github.io/renandevdataweb/img/perfil2.webp">
 <meta property="og:type" content="website">
-<link rel="icon" href="./img/favicons/favicon-32x32.png">
+<meta name="theme-color" content="#0B0E14">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T4LL4JD');</script>
-<!-- End Google Tag Manager -->
-
-<script>
-  (function(){
-    var saved = localStorage.getItem('theme');
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-</script>
-
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#servicos">Serviços</a>
-  <a href="#resultados">Resultados</a>
-  <a href="#projetos">Projetos</a>
-  <a href="#sobre">Sobre</a>
-  <a href="#formacao">Formação</a>
-  <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20preciso%20de%20ajuda%20com%20tracking" target="_blank" rel="noopener">Falar no WhatsApp</a>
-</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<!-- ================= NAV ================= -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">renan<span class="accent">.track()</span></a>
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4LL4JD"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#resultados" class="nav-link">Resultados</a>
+      <a href="#casos" class="nav-link">Casos</a>
+      <a href="#projetos" class="nav-link">Projetos</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#formacao" class="nav-link">Formação</a>
+    </nav>
 
-<header>
-  <nav>
-    <a href="#" class="logo">renan<span style="color:var(--text-faint)">.</span>track()<span class="cursor"></span></a>
-    <div class="navlinks">
-      <a href="#servicos">Serviços</a>
-      <a href="#resultados">Resultados</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#formacao">Formação</a>
-    </div>
-    <div style="display:flex; align-items:center; gap:14px;">
-      <button class="theme-toggle" id="themeToggle" aria-label="alternar tema">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-      </button>
-      <a class="nav-cta" href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20preciso%20de%20ajuda%20com%20tracking" target="_blank" rel="noopener">falar no whatsapp →</a>
-      <button class="navtoggle" aria-label="menu">☰</button>
-    </div>
-  </nav>
+    <a class="btn btn-primary btn-sm nav-cta"
+       href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20preciso%20de%20ajuda%20com%20tracking"
+       target="_blank" rel="noopener">Falar no WhatsApp</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero wrap">
-    <div>
-      <div class="eyebrow">web &amp; digital analytics developer</div>
-      <div class="trust-badge">
-        <span class="trust-num">9 em cada 10</span> contas de GA4 têm erro que distorce dados de mídia paga <span class="trust-src">— Panorama Digital Analytics 2025</span>
-      </div>
-      <h1>Eu corrijo <span class="hl">tracking quebrado</span> que está fazendo você perder dinheiro em anúncios.</h1>
-      <p class="lead">Se você investe em tráfego e não confia nos seus dados, está tomando decisão no achismo. Uso GA4, GTM e JavaScript para garantir que cada evento que chega até você é real, completo e pronto para otimização.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20quero%20diagnosticar%20meu%20tracking" target="_blank" rel="noopener">Diagnosticar meu tracking</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/renanarizasalmazio/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/RenanDevData" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="hero-meta">
-        <span><i class="dot"></i> disponível para novos projetos</span>
-        <span>ex-webtech squad · google</span>
-        <span>são paulo, br</span>
-      </div>
-    </div>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">// web &amp; digital analytics developer</p>
 
-    <div class="console" id="console">
-      <div class="console-bar">
-        <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span>
-        <span class="console-title">gtm-preview — tag-debugger</span>
-      </div>
-      <div class="console-body" id="consoleBody"></div>
-    </div>
-  </section>
+        <p class="stat-callout">
+          <span class="stat-callout-figure">9 em cada 10</span>
+          contas de GA4 têm erro que distorce dados de mídia paga
+          <span class="stat-callout-source">— Panorama Digital Analytics, 2025</span>
+        </p>
 
-  <!-- STACK STRIP -->
-  <div class="stack-strip">
-    <div class="wrap" style="overflow:hidden;">
-      <div class="marquee" id="marquee"></div>
-    </div>
-  </div>
+        <h1>Eu corrijo tracking quebrado que está fazendo você <em>perder dinheiro</em> em anúncios.</h1>
 
-  <!-- SERVICES -->
-  <section class="services wrap" id="servicos">
-    <div class="eyebrow">como eu resolvo seu problema</div>
-    <h2 class="section-title">Da coleta ao dado confiável</h2>
-    <p class="section-sub">Diagnóstico, implementação e validação de tracking — sem depender de plugin pronto quando o problema exige código.</p>
+        <p class="hero-sub">
+          Se você investe em tráfego e não confia nos seus dados, está tomando decisão no achismo.
+          Uso GA4, GTM e JavaScript para garantir que cada evento que chega até você é real, completo e pronto para otimização.
+        </p>
 
-    <div class="service-grid">
-      <div class="service-card">
-        <div class="service-head"><span class="c" style="background:var(--ok)"></span><h3>tracking & web analytics</h3></div>
-        <div class="service-tools">
-          <div class="tool"><img src="./img/icones/ga4.webp" alt="GA4"><span>GA4</span></div>
-          <div class="tool"><img src="./img/icones/gtm.webp" alt="GTM"><span>GTM</span></div>
-          <div class="tool"><img src="./img/icones/ads.webp" alt="Google Ads"><span>Google Ads</span></div>
-          <div class="tool"><img src="./img/icones/facebook.webp" alt="Meta Pixel"><span>Meta Pixel</span></div>
-          <div class="tool"><img src="./img/icones/tiktokads.webp" alt="TikTok Ads"><span>TikTok Ads</span></div>
-          <div class="tool"><img src="./img/icones/linkedin.webp" alt="LinkedIn Ads"><span>LinkedIn Ads</span></div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20quero%20diagnosticar%20meu%20tracking" target="_blank" rel="noopener">
+            Diagnosticar meu tracking →
+          </a>
+          <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
         </div>
+
+        <ul class="hero-meta">
+          <li><span class="live-dot"></span> disponível para novos projetos</li>
+          <li>ex-webtech squad · google</li>
+          <li>são paulo, br</li>
+        </ul>
       </div>
 
-      <div class="service-card">
-        <div class="service-head"><span class="c" style="background:var(--accent)"></span><h3>implementação avançada</h3></div>
-        <div class="service-tools">
-          <div class="tool"><img src="./img/icones/js.webp" alt="JavaScript"><span>JavaScript</span></div>
-          <div class="tool"><img src="./img/icones/gtm.webp" alt="GTM Server Side"><span>GTM Server</span></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-head"><span class="c" style="background:var(--cyan)"></span><h3>dados & visualização</h3></div>
-        <div class="service-tools">
-          <div class="tool"><img src="./img/icones/looker.webp" alt="Looker Studio"><span>Looker Studio</span></div>
-          <div class="tool"><img src="./img/icones/powerbi.webp" alt="Power BI"><span>Power BI</span></div>
-          <div class="tool"><img src="./img/icones/google_bigquery-icon.webp" alt="BigQuery"><span>BigQuery</span></div>
-          <div class="tool"><img src="./img/servidor-sql.webp" alt="Sql"><span>SQL</span></div>
-          <div class="tool"><img src="./img/icones/mixpanel.jpg" alt="Mixpanel"><span>Mixpanel</span></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-head"><span class="c" style="background:var(--text-faint)"></span><h3>outras habilidades</h3></div>
-        <div class="service-tools">
-          <div class="tool-textonly">HTML</div>
-          <div class="tool-textonly">CSS</div>
-          <div class="tool-textonly">React</div>
-          <div class="tool-textonly">Node.js</div>
-          <div class="tool-textonly">Python</div>
-          <div class="tool-textonly">MySQL</div>
-          <div class="tool-textonly">MongoDB</div>
-          <div class="tool-textonly">Git</div>
+      <div class="hero-visual reveal" id="terminalCard">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span>
+            </div>
+            <span class="terminal-title">gtm-preview — tag-debugger</span>
+            <span class="terminal-status"><span class="status-dot"></span>capturando eventos</span>
+          </div>
+          <div class="terminal-body">
+            <pre class="code-line ctx">dataLayer.push({</pre>
+            <pre class="code-line removed" data-role="removed">  event: 'purchase', value: <span class="hl-bad">undefined</span>, currency: <span class="hl-bad">null</span></pre>
+            <pre class="code-line added" data-role="added"><span class="type-target">  event: 'purchase', value: <span class="hl-good">249.90</span>, currency: <span class="hl-good">'BRL'</span></span><span class="caret"></span></pre>
+            <pre class="code-line ctx">});</pre>
+            <pre class="code-line comment">// deduplicado · client + server-side · GA4 ↔ Ads: −12% divergência</pre>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RESULTADOS -->
-  <section class="results wrap" id="resultados">
-    <div class="eyebrow">resultados</div>
-    <h2 class="section-title">Impacto medido, não achismo</h2>
-    <p class="section-sub">Números de projetos reais de correção e implementação de tracking.</p>
+  <!-- ================= PROCESSO ================= -->
+  <section class="section process">
+    <div class="wrap">
+      <p class="eyebrow reveal">// como eu resolvo seu problema</p>
+      <h2 class="reveal">Da coleta ao dado confiável</h2>
+      <p class="section-lead reveal">
+        Diagnóstico, implementação e validação de tracking — sem depender de plugin pronto quando o problema exige código.
+      </p>
 
-    <div class="results-grid">
-      <div class="result-card">
-        <div class="result-num">98%</div>
-        <div class="result-label">dos eventos de conversão recuperados</div>
-        <div class="result-desc">Após corrigir deduplicação de eventos de <em>purchase</em> disparados em duplicidade no GTM (client-side e server-side ao mesmo tempo).</div>
-      </div>
-      <div class="result-card">
-        <div class="result-num">-12%</div>
-        <div class="result-label">divergência entre GA4 e plataforma de ads</div>
-        <div class="result-desc">Com a implementação de GTM Server-Side, reduzindo a perda de sinal causada por bloqueadores e restrições de cookies de terceiros.</div>
-      </div>
-      <div class="result-card">
-        <div class="result-num">R$ 60k</div>
-        <div class="result-label">em orçamento de mídia realocado por mês</div>
-        <div class="result-desc">Com sinais de conversão confiáveis, o time de mídia parou de pausar campanhas que na verdade estavam convertendo.</div>
+      <div class="process-grid">
+        <div class="process-card reveal">
+          <span class="process-index">01</span>
+          <h3>Diagnóstico</h3>
+          <p>Audito GA4, GTM e pixels no navegador e no servidor para achar exatamente onde o dado se perde ou duplica.</p>
+        </div>
+        <div class="process-card reveal">
+          <span class="process-index">02</span>
+          <h3>Implementação</h3>
+          <p>Corrijo com JavaScript, GTM e GTM Server-Side — a implementação que uma configuração padrão de tag não resolve.</p>
+        </div>
+        <div class="process-card reveal">
+          <span class="process-index">03</span>
+          <h3>Validação</h3>
+          <p>Confirmo no GTM Preview, no GA4 DebugView e nas plataformas de mídia que o evento chegou certo — e continua chegando.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section class="portfolio wrap" id="projetos">
-    <div class="eyebrow">projetos</div>
-    <h2 class="section-title">Coisas que eu construí</h2>
-    <p class="section-sub">Ferramentas e experimentos, do utilitário de tracking ao front-end puro.</p>
+  <!-- ================= SERVIÇOS / STACK ================= -->
+  <section id="servicos" class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">// stack técnica</p>
+      <h2 class="reveal">Ferramentas que uso todo dia</h2>
 
-    <div class="proj-grid">
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Tracking &amp; web analytics</h3>
+          <ul class="skill-list">
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/ga4.webp" alt="" loading="lazy">GA4</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/gtm.webp" alt="" loading="lazy">GTM</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/ads.webp" alt="" loading="lazy">Google Ads</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/facebook.webp" alt="" loading="lazy">Meta Pixel</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/tiktokads.webp" alt="" loading="lazy">TikTok Ads</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/linkedin.webp" alt="" loading="lazy">LinkedIn Ads</li>
+          </ul>
+        </div>
 
-      <a class="proj-card" href="https://renandevdata.github.io/geradorDeDataLayer/" target="_blank" rel="noopener">
-        <span class="proj-idx">01</span>
-        <h3>Gerador de Data Layer</h3>
-        <p>Monta objetos de dataLayer prontos para o GTM, reduzindo erro manual de digitação e de mapeamento de evento.</p>
-        <span class="proj-link">abrir projeto <span class="arrow">→</span></span>
-      </a>
+        <div class="skill-group reveal">
+          <h3>Implementação avançada</h3>
+          <ul class="skill-list">
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/js.webp" alt="" loading="lazy">JavaScript</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/gtm.webp" alt="" loading="lazy">GTM Server-Side</li>
+          </ul>
+        </div>
 
-      <a class="proj-card" href="https://renandevdata.github.io/criadordeutm" target="_blank" rel="noopener">
-        <span class="proj-idx">02</span>
-        <h3>Criador de UTM</h3>
-        <p>Gera URLs de campanha padronizadas, evitando que dados de mídia cheguem fragmentados ou inconsistentes no GA4.</p>
-        <span class="proj-link">abrir projeto <span class="arrow">→</span></span>
-      </a>
+        <div class="skill-group reveal">
+          <h3>Dados &amp; visualização</h3>
+          <ul class="skill-list">
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/looker.webp" alt="" loading="lazy">Looker Studio</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/powerbi.webp" alt="" loading="lazy">Power BI</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/google_bigquery-icon.webp" alt="" loading="lazy">BigQuery</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/servidor-sql.webp" alt="" loading="lazy">SQL</li>
+            <li><img src="https://renandevdata.github.io/renandevdataweb/img/icones/mixpanel.jpg" alt="" loading="lazy">Mixpanel</li>
+          </ul>
+        </div>
 
-      <a class="proj-card" href="https://renandevdata.github.io/-Newslettersignupform/" target="_blank" rel="noopener">
-        <span class="proj-idx">03</span>
-        <h3>Formulário de Newsletter</h3>
-        <p>Formulário de captura de lead com validação client-side e evento de conversão pronto para disparo via GTM.</p>
-        <span class="proj-link">abrir projeto <span class="arrow">→</span></span>
-      </a>
-
-      <a class="proj-card" href="https://renandevdata.github.io/siteGaleriaComSass/" target="_blank" rel="noopener">
-        <span class="proj-idx">04</span>
-        <h3>Galeria com Sass</h3>
-        <p>Site de galeria construído com Sass, organizando componentes de estilo em uma arquitetura CSS mais escalável.</p>
-        <span class="proj-link">abrir projeto <span class="arrow">→</span></span>
-      </a>
-
-      <a class="proj-card" href="https://renandevdata.github.io/projetosComJavascript/" target="_blank" rel="noopener">
-        <span class="proj-idx">05</span>
-        <h3>Projetos com JavaScript</h3>
-        <p>Coleção de exercícios em JavaScript puro para consolidar lógica de programação e manipulação de DOM.</p>
-        <span class="proj-link">abrir projeto <span class="arrow">→</span></span>
-      </a>
-
-      <a class="proj-card" href="https://renandevdata.github.io/magodo15.github.io/" target="_blank" rel="noopener">
-        <span class="proj-idx">06</span>
-        <h3>Projeto Front-end</h3>
-        <p>Projeto pessoal de front-end para praticar interação e estilização — parte do processo de estudo contínuo.</p>
-        <span class="proj-link">abrir projeto <span class="arrow">→</span></span>
-      </a>
-
+        <div class="skill-group reveal">
+          <h3>Outras habilidades</h3>
+          <ul class="skill-list skill-list-plain">
+            <li>HTML</li><li>CSS</li><li>React</li><li>Node.js</li><li>Python</li><li>MySQL</li><li>MongoDB</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about wrap" id="sobre">
-    <div class="eyebrow">sobre</div>
-    <h2 class="section-title" style="margin-bottom:48px;">Dados errados não só confundem — eles fazem você perder dinheiro sem perceber.</h2>
+  <!-- ================= RESULTADOS ================= -->
+  <section id="resultados" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow reveal">// resultados</p>
+      <h2 class="reveal">Impacto medido, não achismo</h2>
+      <p class="section-lead reveal">Números de projetos reais de correção e implementação de tracking.</p>
 
-    <div class="about-grid">
-      <div class="about-photo">
-        <img src="./img/perfil2.webp" alt="Foto de Renan Salmazio">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <span class="stat-number" data-count-to="98" data-suffix="%">0%</span>
+          <p class="stat-desc">dos eventos de conversão recuperados após corrigir deduplicação de <em>purchase</em> disparado em duplicidade (client-side e server-side ao mesmo tempo).</p>
+          <a href="#caso-ecommerce" class="stat-link">ver o caso →</a>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-number" data-count-to="-12" data-suffix="%">0%</span>
+          <p class="stat-desc">de divergência entre GA4 e plataforma de ads com a implementação de GTM Server-Side, reduzindo perda de sinal por bloqueadores e cookies de terceiros.</p>
+          <a href="#caso-ecommerce" class="stat-link">ver o caso →</a>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-number"><span data-count-to="60" data-prefix="R$ " data-suffix="k">R$ 0k</span></span>
+          <p class="stat-desc">em orçamento de mídia realocado por mês depois que o time parou de pausar campanhas que na verdade estavam convertendo.</p>
+          <a href="#caso-infoproduto" class="stat-link">ver o caso →</a>
+        </div>
       </div>
-      <div class="about-text">
+    </div>
+  </section>
+
+  <!-- ================= CASOS ================= -->
+  <section id="casos" class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">// casos (dados anonimizados)</p>
+      <h2 class="reveal">Antes e depois, no console</h2>
+      <p class="section-lead reveal">Dois cenários reais de correção de tracking — nome do cliente omitido, números como foram medidos.</p>
+
+      <div class="case-grid">
+        <article id="caso-ecommerce" class="case-card reveal">
+          <p class="case-tag">e-commerce · moda</p>
+          <h3>Purchase disparando em dobro</h3>
+          <p class="case-problem"><strong>Problema:</strong> o evento de <code>purchase</code> disparava simultaneamente pelo GTM client-side e pelo GTM Server-Side, inflando receita reportada no GA4 e distorcendo o ROAS otimizado pelas campanhas.</p>
+          <pre class="case-diff"><span class="line-removed">- purchase: client_side + server_side (duplicado)</span>
+<span class="line-added">+ purchase: server_side único, com deduplicação por transaction_id</span></pre>
+          <p class="case-result"><strong>Resultado:</strong> 98% dos eventos de conversão recuperados e −12% de divergência entre GA4 e a plataforma de ads.</p>
+        </article>
+
+        <article id="caso-infoproduto" class="case-card reveal">
+          <p class="case-tag">infoproduto · captação de leads</p>
+          <h3>Sinal perdido por bloqueador de cookies</h3>
+          <p class="case-problem"><strong>Problema:</strong> parte relevante das conversões de checkout não chegava ao GA4 nem ao Ads — cookies de terceiros bloqueados por navegador e ad blocker derrubavam o sinal antes de ele ser medido.</p>
+          <pre class="case-diff"><span class="line-removed">- tag client-side dependente de cookie de terceiro</span>
+<span class="line-added">+ GTM Server-Side com first-party cookie e envio direto à API de conversões</span></pre>
+          <p class="case-result"><strong>Resultado:</strong> sinal de conversão confiável — o time de mídia parou de pausar campanhas que na verdade convertiam, realocando cerca de R$ 60k/mês em orçamento.</p>
+        </article>
+      </div>
+
+      <p class="case-note reveal">* Cenários descritos a partir de projetos reais, com identificação do cliente removida.</p>
+    </div>
+  </section>
+
+  <!-- ================= DIAGNÓSTICO RÁPIDO ================= -->
+  <section id="diagnostico" class="section section-alt">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow reveal">// diagnóstico rápido</p>
+      <h2 class="reveal">Seu tracking pode estar quebrado se:</h2>
+      <p class="section-lead reveal">Marque o que já aconteceu com você. Não salvamos nada — é só pra você ver o tamanho do problema antes de falar comigo.</p>
+
+      <form class="checklist reveal" id="diagChecklist">
+        <label class="checklist-item">
+          <input type="checkbox" value="Os números de conversão do GA4 não batem com o Ads ou o Meta">
+          <span>Os números de conversão do GA4 não batem com o Ads ou o Meta</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" value="Um evento de 'purchase' já disparou mais de uma vez pro mesmo pedido">
+          <span>Um evento de <em>purchase</em> já disparou mais de uma vez pro mesmo pedido</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" value="Campanhas foram pausadas por 'não estar convertendo', mesmo trazendo venda">
+          <span>Campanhas já foram pausadas por "não estar convertendo" — mesmo trazendo venda</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" value="Ninguém sabe explicar por que o GA4 mostra menos sessões que o esperado">
+          <span>Ninguém sabe explicar por que o GA4 mostra menos sessões que o esperado</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" value="O GTM Preview ou o Tag Assistant já mostrou erro ou evento faltando">
+          <span>O GTM Preview ou o Tag Assistant já mostrou erro ou evento faltando</span>
+        </label>
+      </form>
+
+      <div class="checklist-result" id="diagResult" aria-live="polite">
+        <p id="diagResultText">Marque pelo menos um item para ver o diagnóstico.</p>
+        <a class="btn btn-primary" id="diagCta" href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20fiz%20o%20diagn%C3%B3stico%20r%C3%A1pido%20do%20site%20e%20quero%20falar%20sobre%20meu%20tracking" target="_blank" rel="noopener">
+          Chamar no WhatsApp com esse diagnóstico
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETOS ================= -->
+  <section id="projetos" class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">// projetos</p>
+      <h2 class="reveal">Coisas que eu construí</h2>
+      <p class="section-lead reveal">Ferramentas e experimentos, do utilitário de tracking ao front-end puro.</p>
+
+      <div class="projects-grid">
+        <a class="project-card reveal" href="https://renandevdata.github.io/geradorDeDataLayer/" target="_blank" rel="noopener">
+          <span class="project-index">01</span>
+          <h3>Gerador de Data Layer</h3>
+          <p>Monta objetos de dataLayer prontos para o GTM, reduzindo erro manual de digitação e de mapeamento de evento.</p>
+          <span class="project-link">abrir projeto →</span>
+        </a>
+        <a class="project-card reveal" href="https://renandevdata.github.io/criadordeutm" target="_blank" rel="noopener">
+          <span class="project-index">02</span>
+          <h3>Criador de UTM</h3>
+          <p>Gera URLs de campanha padronizadas, evitando que dados de mídia cheguem fragmentados ou inconsistentes no GA4.</p>
+          <span class="project-link">abrir projeto →</span>
+        </a>
+        <a class="project-card reveal" href="https://renandevdata.github.io/-Newslettersignupform/" target="_blank" rel="noopener">
+          <span class="project-index">03</span>
+          <h3>Formulário de Newsletter</h3>
+          <p>Formulário de captura de lead com validação client-side e evento de conversão pronto para disparo via GTM.</p>
+          <span class="project-link">abrir projeto →</span>
+        </a>
+        <a class="project-card reveal" href="https://renandevdata.github.io/siteGaleriaComSass/" target="_blank" rel="noopener">
+          <span class="project-index">04</span>
+          <h3>Galeria com Sass</h3>
+          <p>Site de galeria construído com Sass, organizando componentes de estilo em uma arquitetura CSS mais escalável.</p>
+          <span class="project-link">abrir projeto →</span>
+        </a>
+        <a class="project-card reveal" href="https://renandevdata.github.io/projetosComJavascript/" target="_blank" rel="noopener">
+          <span class="project-index">05</span>
+          <h3>Projetos com JavaScript</h3>
+          <p>Coleção de exercícios em JavaScript puro para consolidar lógica de programação e manipulação de DOM.</p>
+          <span class="project-link">abrir projeto →</span>
+        </a>
+        <a class="project-card reveal" href="https://renandevdata.github.io/magodo15.github.io/" target="_blank" rel="noopener">
+          <span class="project-index">06</span>
+          <h3>Projeto Front-end</h3>
+          <p>Projeto pessoal de front-end para praticar interação e estilização — parte do processo de estudo contínuo.</p>
+          <span class="project-link">abrir projeto →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE ================= -->
+  <section id="sobre" class="section section-alt">
+    <div class="wrap sobre-inner">
+      <img class="sobre-photo reveal" src="https://renandevdata.github.io/renandevdataweb/img/perfil2.webp" alt="Foto de Renan Salmazio" loading="lazy">
+      <div class="reveal">
+        <p class="eyebrow">// sobre</p>
+        <h2>Dados errados não só confundem — eles fazem você perder dinheiro sem perceber.</h2>
         <p>Sou o <strong>Renan</strong>. Tenho experiência prática atuando em projetos junto ao time de <strong>WebTech do Google</strong>, desenvolvendo soluções em JavaScript para coleta e análise de dados em campanhas digitais de diversos segmentos.</p>
         <p>Hoje meu foco é resolver problemas reais de tracking e dados — desde eventos que não disparam até inconsistências que impedem campanhas de otimizarem corretamente.</p>
-        <div class="pullquote">Enquanto muitos apenas configuram ferramentas, eu atuo na causa do problema.</div>
-        <p>Uso conhecimento técnico em JavaScript e implementações avançadas para corrigir cenários que a configuração básica não resolve — o que sobra quando o tag manager, sozinho, não é suficiente.</p>
-        <a class="about-contact" href="mailto:renansalmazio@gmail.com">renansalmazio@gmail.com</a>
+        <p>Enquanto muitos apenas configuram ferramentas, eu atuo na causa do problema. Uso conhecimento técnico em JavaScript e implementações avançadas para corrigir cenários que a configuração básica não resolve — o que sobra quando o tag manager, sozinho, não é suficiente.</p>
+        <a class="sobre-email" href="mailto:renansalmazio@gmail.com">renansalmazio@gmail.com</a>
       </div>
     </div>
   </section>
 
-  <!-- FORMAÇÃO -->
-  <section class="timeline-section wrap" id="formacao">
-    <div class="eyebrow">formação & certificações</div>
-    <h2 class="section-title" style="margin-bottom:48px;">Trajetória</h2>
+  <!-- ================= FORMAÇÃO ================= -->
+  <section id="formacao" class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">// formação &amp; certificações</p>
+      <h2 class="reveal">Trajetória</h2>
 
-    <div class="timeline">
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2025</div>
-        <div class="tl-card">
-          <img src="./img/anhanguera.webp" alt="Anhanguera">
-          <div><h3>Anhanguera Educacional</h3><p>Business Intelligence, Big Data e Analytics</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2025</div>
-        <div class="tl-card">
-          <img src="./img/certificados/ga4.webp" alt="Certificação GA4">
-          <div><h3>Certificação Google Analytics GA4</h3><p>Certificação oficial</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2025</div>
-        <div class="tl-card">
-          <img src="./img/certificados/certificaçãoEmMetricasDoGoogleAds.webp" alt="Certificação Google Ads">
-          <div><h3>Certificação em Métricas do Google Ads</h3><p>Certificação oficial</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2025</div>
-        <div class="tl-card">
-          <img src="./img/certificados/looker.jpg" alt="Looker Data Studio">
-          <div><h3>Curso de Looker Data Studio</h3><p>Curso de Looker</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2024</div>
-        <div class="tl-card">
-          <img src="./img/anhanguera.webp" alt="Anhanguera">
-          <div><h3>Anhanguera Educacional</h3><p>Pós-graduação Lato Sensu — Arquitetura de Software</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2023</div>
-        <div class="tl-card">
-          <img src="./img/certificados/ga4.webp" alt="Certificado Web Analytics">
-          <div><h3>Certificado em Web Analytics</h3><p>Curso de Web Analytics</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2016</div>
-        <div class="tl-card">
-          <img src="./img/unip.webp" alt="Unip">
-          <div><h3>Universidade Paulista</h3><p>Bacharelado em Ciência da Computação</p></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2012</div>
-        <div class="tl-card">
-          <img src="./img/LOGO-ETEC.webp" alt="ETEC">
-          <div><h3>ETEC — Escola Técnica Estadual de São Paulo</h3><p>Técnico em Ciências da Computação e Informática</p></div>
-        </div>
-      </div>
-
-
-      
-
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2025</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/anhanguera.webp" alt="" loading="lazy">
+            <div><h3>Anhanguera Educacional</h3><p>Business Intelligence, Big Data e Analytics</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2025</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/certificados/ga4.webp" alt="" loading="lazy">
+            <div><h3>Certificação Google Analytics GA4</h3><p>Certificação oficial</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2025</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/certificados/certificaçãoEmMetricasDoGoogleAds.webp" alt="" loading="lazy">
+            <div><h3>Certificação em Métricas do Google Ads</h3><p>Certificação oficial</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2025</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/certificados/looker.jpg" alt="" loading="lazy">
+            <div><h3>Curso de Looker Data Studio</h3><p>Curso de Looker</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2024</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/anhanguera.webp" alt="" loading="lazy">
+            <div><h3>Anhanguera Educacional</h3><p>Pós-graduação Lato Sensu — Arquitetura de Software</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2023</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/certificados/ga4.webp" alt="" loading="lazy">
+            <div><h3>Certificado em Web Analytics</h3><p>Curso de Web Analytics</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2016</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/unip.webp" alt="" loading="lazy">
+            <div><h3>Universidade Paulista</h3><p>Bacharelado em Ciência da Computação</p></div>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-year">2012</span>
+          <div class="timeline-content">
+            <img src="https://renandevdata.github.io/renandevdataweb/img/LOGO-ETEC.webp" alt="" loading="lazy">
+            <div><h3>ETEC — Escola Técnica Estadual de São Paulo</h3><p>Técnico em Ciências da Computação e Informática</p></div>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- CTA BAND -->
-  <div class="cta-band reveal">
-    <div>
-      <h2>Acha que seu tracking está errado?</h2>
-      <p>Me manda uma mensagem que eu te ajudo a identificar o problema — sem enrolação, direto na causa.</p>
+  <!-- ================= CTA FINAL ================= -->
+  <section class="section cta-final">
+    <div class="wrap">
+      <p class="eyebrow reveal">// próximo passo</p>
+      <h2 class="reveal">Acha que seu tracking está errado?</h2>
+      <p class="section-lead reveal">Me manda uma mensagem que eu te ajudo a identificar o problema — sem enrolação, direto na causa.</p>
+      <a class="btn btn-primary btn-lg reveal" href="https://api.whatsapp.com/send?phone=5511981052481&text=entre%20em%20contato" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
-    <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511981052481&text=entre%20em%20contato" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-  </div>
+  </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <a href="#" class="logo">renan<span style="color:var(--text-faint)">.</span>track()</a>
-      <div class="footer-links">
-        <a href="https://github.com/RenanDevData" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/renanarizasalmazio/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/renan_salmazio/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://api.whatsapp.com/send?phone=5511981052481&text=entre%20em%20contato" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:renansalmazio@gmail.com">E-mail</a>
-      </div>
-    </div>
-    <div class="footer-note">feito com javascript, café ☕ e dados que fecham certinho. © 2026 renan salmazio.</div>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="#top" class="logo">renan<span class="accent">.track()</span></a>
+    <ul class="footer-links">
+      <li><a href="https://github.com/RenanDevData" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/renanarizasalmazio/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/renan_salmazio/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=5511981052481&text=entre%20em%20contato" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:renansalmazio@gmail.com">E-mail</a></li>
+    </ul>
+    <p class="footer-note">feito com javascript, café ☕ e dados que fecham certinho. © 2026 renan salmazio.</p>
   </div>
 </footer>
 
-<a
-  href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20site%20e%20quero%20falar%20sobre%20tracking"
-  target="_blank" rel="noopener"
-  class="whatsapp-float" id="whatsappFloat"
-  aria-label="Falar com Renan no WhatsApp">
-  <span class="wa-ring"></span>
-  <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M17.47 14.38c-.29-.15-1.71-.85-1.98-.94-.27-.1-.46-.15-.66.15-.2.29-.76.94-.93 1.13-.17.2-.34.22-.63.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.5-.66-.51h-.56c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.43s1.05 2.82 1.19 3.01c.15.2 2.06 3.14 4.98 4.4.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.08 1.71-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.34z"/><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.86.51 3.6 1.4 5.09L2 22l5.05-1.35A9.94 9.94 0 0 0 12.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2zm0 18.13c-1.66 0-3.2-.46-4.52-1.26l-.32-.19-3.02.8.8-2.95-.21-.31A8.12 8.12 0 0 1 3.87 12c0-4.5 3.66-8.15 8.15-8.15 4.5 0 8.15 3.65 8.15 8.15 0 4.5-3.65 8.13-8.15 8.13z"/></svg>
+<a class="whatsapp-float" href="https://api.whatsapp.com/send?phone=5511981052481&text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20site%20e%20quero%20falar%20sobre%20tracking" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.07c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.28.58-.35.78-.35.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.31.37-.44.5-.15.14-.3.3-.13.58.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.28.38-.24.64-.14.26.1 1.65.78 1.94.92.29.14.48.21.55.33.07.12.07.68-.17 1.35z"/></svg>
 </a>
 
-<script src="js/script.js" defer></script>
-
+<script src="./js/script.js"></script>
 </body>
 </html>
